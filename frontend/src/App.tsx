@@ -12,9 +12,9 @@ function App() {
   const location = useLocation();
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', backgroundColor: '#ece5dc', overflow: 'hidden', margin: 0, padding: 0 }}>
+    <div style={{ display: 'flex', width: '100vw', minHeight: '100vh', backgroundColor: '#ece5dc', margin: 0, padding: 0 }}>
       {/* 1. 왼쪽 고정 사이드바 */}
-      <div style={{ width: '260px', backgroundColor: '#2c1e1a', color: '#fff', padding: '20px', display: 'flex', flexDirection: 'column', boxShadow: '3px 0 10px rgba(0,0,0,0.15)', flexShrink: 0 }}>
+      <div style={{ width: '260px', backgroundColor: '#2c1e1a', color: '#fff', padding: '20px', display: 'flex', flexDirection: 'column', boxShadow: '3px 0 10px rgba(0,0,0,0.15)', flexShrink: 0 ,}}>
         <div style={{ textAlign: 'center', marginBottom: '30px', marginTop: '10px' }}>
           <Link to="/" style={{ textAlign: 'center', marginBottom: '30px', marginTop: '10px', textDecoration: 'none', display: 'block', cursor: 'pointer' }}>
             <span style={{ fontSize: '28px' }}>☕</span>
@@ -49,7 +49,7 @@ function App() {
       </div>
 
       {/* 2. 오른쪽 메인 콘텐츠 영역 */}
-      <div style={{ flex: 1, height: '100vh', overflowY: 'auto', padding: '40px', backgroundColor: '#eae4dc'}}>
+      <div style={{ flex: 1, minWidth: 0, boxSizing: 'border-box', padding: '50px', backgroundColor: '#eae4dc'}}>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/map" element={<MapPage />} />
@@ -73,7 +73,7 @@ const navLinkStyle = (isActive: boolean) => ({
   color: isActive ? '#fff' : '#bcaaa4',
   backgroundColor: isActive ? '#5d4037' : 'transparent',
   textDecoration: 'none',
-  fontWeight: 'bold' as 'bold',
+  fontWeight: 'bold' as const,
   fontSize: '14px',
   transition: '0.2s'
 });

@@ -447,12 +447,16 @@ body {
   padding: 10px 20px;
   border-radius: 30px;
   border: 1px solid #e0d8d0;
-  
+
   /* 오른쪽 상단 고정 스타일 */
-  position: fixed;   /* 또는 absolute */
-  top: 60px;         /* 위쪽에서 20px 떨어지게 */
-  right: 60px;       /* 오른쪽에서 30px 떨어지게 (보라색 위치) */
-  z-index: 1000;
+  position: fixed !important;
+  top: 64px !important;
+  right: 58px !important;
+  z-index: 9999 !important;
+  transform: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .music-info {
   text-align: left;

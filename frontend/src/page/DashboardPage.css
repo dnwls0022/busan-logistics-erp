@@ -3,16 +3,21 @@
 .cafe-container {
   padding: 24px;
   background-color: #F7F5F0;
-  min-height: 100vh;
   font-family: 'Noto Sans KR', sans-serif;
   color: #333;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* 상단 로고 및 음악 플레이어 헤더 */
 .cafe-header {
   text-align: center;
   position: relative;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  min-width: 0;
 }
 
 .cafe-header h1 {
@@ -21,12 +26,14 @@
   color: #4A3B32;
   margin: 8px 0 4px 0;
   letter-spacing: 1px;
+  word-break: keep-all;
 }
 
 .cafe-header p {
   color: #8D7967;
   font-size: 14px;
   margin: 0;
+  word-break: keep-all;
 }
 
 .cafe-title-line {
@@ -50,33 +57,59 @@
   gap: 10px;
   font-weight: bold;
   font-size: 14px;
+  word-break: keep-all;
+  min-width: 0;
 }
 
-/* 우측 음악 플레이어 영역 */
+/* 화면 오른쪽 상단 위치에 그대로 고정되는 노래 바 */
+.music-player-sticky-wrap {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 999;
+  pointer-events: none;
+}
 .music-player-zone {
-  position: absolute;
-  top: 0;
-  right: 0;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 12px;
-  background-color: #FFFFFF;
-  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 14px 18px;
   border-radius: 30px;
   border: 1px solid #EAE3D9;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 18px rgba(74, 59, 50, 0.12);
+  box-sizing: border-box;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.music-player-zone:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(74, 59, 50, 0.16);
+  background-color: #FFFFFF;
+}
+
+.music-info {
+  min-width: 0;
 }
 
 .music-info h4 {
   margin: 0;
   font-size: 13px;
   color: #4A3B32;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .music-info p {
   margin: 2px 0 0 0;
   font-size: 11px;
   color: #8D7967;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .player-btn {
@@ -88,17 +121,22 @@
   font-size: 12px;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  flex-shrink: 0;
 }
 
 .player-btn:hover {
   background-color: #5D4037;
 }
 
+.player-btn:active {
+  transform: scale(0.96);
+}
+
 /* 요약 현황 보드 카드 */
 .dashboard-zone {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -110,12 +148,14 @@
   border: 1px solid #EAE3D9;
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  min-width: 0;
 }
 
 .board-card h2 {
   font-size: 14px;
   color: #8D7967;
   margin: 0 0 8px 0;
+  word-break: keep-all;
 }
 
 .board-card p {
@@ -123,13 +163,20 @@
   font-weight: 800;
   color: #4A3B32;
   margin: 0;
+  word-break: keep-all;
 }
 
 /* 레이아웃 구조 */
 .cafe-main-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.cafe-main-layout > * {
+  min-width: 0;
 }
 
 /* 좌측 상품 검색 및 카드 그리드 */
@@ -154,7 +201,7 @@
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 16px;
 }
 
@@ -168,6 +215,8 @@
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .urgent-badge {
@@ -201,6 +250,7 @@
   font-weight: bold;
   color: #4A3B32;
   margin: 6px 0;
+  word-break: keep-all;
 }
 
 .product-price {
@@ -259,7 +309,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 24px;
 }
 
@@ -298,6 +349,9 @@
 
 /* 우측 사이드바 및 빌(Bill) 영역 */
 .right-sidebar {
+  position: sticky;
+  top: 24px;
+  align-self: start;
   background-color: #FFFFFF;
   border-radius: 12px;
   padding: 20px;
@@ -305,6 +359,9 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: visible;
 }
 
 .receipt-title {
@@ -353,6 +410,7 @@
   color: #4A3B32;
   box-sizing: border-box;
   flex: 1;
+  min-width: 0;
 }
 
 .budget-action-btn {
@@ -376,8 +434,8 @@
 
 .cart-list {
   min-height: 150px;
-  max-height: 280px;
-  overflow-y: auto;
+  
+  overflow-y: visible;
   border-bottom: 2px dashed #EAE3D9;
   padding-bottom: 12px;
   margin-bottom: 16px;
@@ -394,8 +452,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding: 8px 0;
   border-bottom: 1px solid #F7F5F0;
+}
+
+.cart-item > div:first-child {
+  min-width: 0;
 }
 
 .cart-item-title {
@@ -403,6 +466,7 @@
   font-weight: bold;
   color: #4A3B32;
   margin: 0;
+  word-break: keep-all;
 }
 
 .cart-item-detail {
@@ -415,6 +479,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .cart-btn-mini {
@@ -525,6 +590,7 @@
   background-color: #EAE3D9;
   color: #555;
   font-weight: bold;
+  min-width: 0;
 }
 
 .pipeline-step.active {
@@ -571,6 +637,71 @@
   border-radius: 6px;
   cursor: pointer;
   margin-top: 10px;
-  fontSize: 12px;
+  font-size: 12px;
   font-weight: bold;
 }
+
+/* 태블릿 및 중간 화면 대응 */
+@media (max-width: 1024px) {
+  .cafe-main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .right-sidebar {
+    position: static;
+  }
+}
+
+/* 모바일 및 좁은 화면(400px 전후) 대응 */
+@media (max-width: 768px) {
+  .cafe-container {
+    padding: 14px;
+  }
+
+  .cafe-header h1 {
+    font-size: 22px;
+  }
+
+  .cafe-header p {
+    font-size: 13px;
+  }
+
+  .alert-banner {
+    padding: 10px 14px;
+    font-size: 13px;
+    align-items: flex-start;
+  }
+
+  .music-player-sticky-wrap {
+    top: 8px;
+    margin-bottom: 12px;
+  }
+
+  .music-player-zone {
+    max-width: 100%;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .dashboard-zone {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .board-card {
+    padding: 16px;
+  }
+
+  .board-card p {
+    font-size: 22px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .right-sidebar {
+    padding: 16px;
+  }
+}
+

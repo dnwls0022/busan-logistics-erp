@@ -317,20 +317,22 @@ export default function DashboardPage() {
 
   return (
     <div className="cafe-container">
-      <div className="cafe-header">
-        <span>☕</span>
-        <h1>CAFE LOGISTICS ERP</h1>
-        
+      {/* 스크롤 시 상단에 자연스럽게 따라오는 음악 플레이어 */}
+      <div className="music-player-sticky-wrap">
         <div className="music-player-zone">
           <div className="music-info">
             <h4>작은 봄</h4>
             <p>고추잠자리</p>
           </div>
-          <button className="player-btn" onClick={toggleMusic}>
+          <button type="button" className="player-btn" onClick={toggleMusic}>
             {isPlaying ? '⏸ 일시정지' : '▶ 재생하기'}
           </button>
         </div>
+      </div>
 
+      <div className="cafe-header">
+        <span>☕</span>
+        <h1>CAFE LOGISTICS ERP</h1>
         <p>부산 디저트카페 종합 관리 및 대시보드</p>
         <div className="cafe-title-line"></div>
       </div>
